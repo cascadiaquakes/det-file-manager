@@ -1,14 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
+import userEvent from '@testing-library/user-event';
 import App from './App';
-
-// Smoke tests. The app is gated by Amplify Authenticator, so without an
-// authenticated session it renders the sign-in screen (async, after Amplify
-// finishes its auth state check). These tests prove:
-//   - The component tree compiles and Amplify.configure() doesn't throw.
-//   - The custom sign-in header is wired into Authenticator.
-// Anything deeper (authenticated flows) would need mocking the Amplify
-// auth context, which we haven't taken on yet.
 
 describe('App', () => {
   it('renders the custom CRESCENT sign-in header once auth state resolves', async () => {
@@ -22,12 +15,30 @@ describe('App', () => {
     ).toBeInTheDocument();
   });
 
-  it('shows the access-request form on the sign-in screen', async () => {
+  it('explains manual review and provides follow-up contacts on the form and in the receipt', async () => {
     render(<App />);
-    expect(
-      await screen.findByPlaceholderText(/full name/i, {}, { timeout: 5000 })
-    ).toBeInTheDocument();
-    expect(screen.getByPlaceholderText(/email address/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /request access/i })).toBeInTheDocument();
+    expect(await screen.findByLabelText('Full name')).toBeRequired();
+    expect(screen.getByLabelText('Email address')).toBeRequired();
+    expect(screen.getByLabelText('Affiliation (optional)')).not.toBeRequired();
+    expect(screen.getByText(/cyberinfrastructure team reviews each request/i)).toHaveTextContent(/team will create your account and email you/i);
+    const contactsLink = screen.getByRole('link', { name: 'project contacts' });
+    expect(contactsLink).toHaveAttribute('href', '#project-contacts');
+    expect(contactsLink.closest('p')).toHaveTextContent(/within 7 days of submitting your request/i);
+    const form = screen.getByRole('button', { name: /request access/i }).form;
+    const receipt = new FormData(form).get('_autoresponse');
+    expect(receipt).toMatch(/within 7 days/i);
+    for (const email of ['amthom@ucdavis.edu', 'wmarfo@ucdavis.edu', 'lbachelo@uoregon.edu']) {
+      expect(screen.getByRole('link', { name: email })).toHaveAttribute('href', 'mailto:' + email);
+      expect(receipt).toContain(email);
+    }
+  });
+
+  it('opens password recovery and returns to the landing page', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: /forgot your password/i }));
+    expect(await screen.findByRole('button', { name: /send code/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /back to sign in/i }));
+    expect(await screen.findByLabelText('Full name')).toBeInTheDocument();
   });
 });
