@@ -19,7 +19,7 @@ describe('App', () => {
     render(<App />);
     expect(await screen.findByLabelText('Full name')).toBeRequired();
     expect(screen.getByLabelText('Email address')).toBeRequired();
-    expect(screen.getByLabelText('Affiliation (optional)')).not.toBeRequired();
+    expect(screen.getByLabelText('Affiliation')).toBeRequired();
     expect(screen.getByText(/cyberinfrastructure team reviews each request/i)).toHaveTextContent(/team will create your account and email you/i);
     const contactsLink = screen.getByRole('link', { name: 'project contacts' });
     expect(contactsLink).toHaveAttribute('href', '#project-contacts');

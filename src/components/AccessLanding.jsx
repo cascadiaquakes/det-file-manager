@@ -39,7 +39,7 @@ function AccessRequest() {
                 <input type="hidden" name="_autoresponse" value={acknowledgment} />
                 <label>Full name<input type="text" name="name" autoComplete="name" required /></label>
                 <label>Email address<input type="email" name="email" autoComplete="email" required /></label>
-                <label>Affiliation <span>(optional)</span><input type="text" name="affiliation" autoComplete="organization" /></label>
+                <label>Affiliation<input type="text" name="affiliation" autoComplete="organization" required /></label>
                 <button type="submit">Request access</button>
             </form>
             <p className="access-followup">If you haven’t received that email within <strong>7 days</strong> of submitting your request, please email any of the <a href="#project-contacts">project contacts</a> below.</p>
