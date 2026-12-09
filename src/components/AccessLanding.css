@@ -1,0 +1,93 @@
+.access-page {
+    min-height: 100vh;
+    padding-bottom: 3rem;
+    background: #f5f8f7;
+    color: #223d43;
+}
+
+.access-width {
+    width: min(68rem, calc(100% - 2rem));
+    margin-inline: auto;
+}
+
+.access-banner {
+    background: #26505a;
+    color: white;
+    border-bottom: 4px solid #7fb8b2;
+}
+
+.access-banner .access-width {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    padding-block: 1.25rem;
+}
+
+.access-banner img { height: 3.75rem; max-width: 100%; object-fit: contain; }
+.access-banner h1 { font-size: clamp(1.45rem, 3vw, 2.1rem); margin: 0; }
+.access-page h2 { font-size: 1.5rem; margin-bottom: .7rem; }
+.access-page h3 { font-size: 1.05rem; font-weight: 650; }
+.access-page a { color: #056877; text-underline-offset: .15em; }
+.access-page :focus-visible { outline: 3px solid #087e91; outline-offset: 3px; }
+
+.access-panels, .access-directory {
+    display: grid;
+    grid-template-columns: 4fr 5fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.access-panels { margin-block: 2rem; }
+.access-panel {
+    min-width: 0;
+    padding: clamp(1.15rem, 3vw, 2rem);
+    background: white;
+    border: 1px solid #cedbd8;
+    border-radius: .65rem;
+}
+
+.access-panel [data-amplify-authenticator] {
+    --amplify-components-authenticator-router-box-shadow: none;
+    --amplify-components-authenticator-router-border-width: 0;
+    --amplify-components-authenticator-form-padding: .5rem 0 0;
+    --amplify-components-authenticator-container-width-max: 100%;
+}
+
+.access-panel > form { display: grid; gap: .85rem; }
+.access-panel > form label { font-weight: 600; }
+.access-panel > form label span { font-weight: normal; }
+.access-panel > form label input {
+    display: block;
+    width: 100%;
+    padding: .6rem .8rem;
+    margin-top: .25rem;
+    border: 1px solid #899e9f;
+    border-radius: .3rem;
+}
+.access-panel > form button {
+    justify-self: start;
+    padding: .6rem 1.25rem;
+    border: 1px solid #26505a;
+    border-radius: .3rem;
+    background: white;
+    color: #26505a;
+    font-weight: 650;
+}
+.access-panel > form button:hover { background: #edf5f4; }
+.access-followup {
+    margin: 1.25rem 0 0;
+    border-left: 3px solid #7fb8b2;
+    padding-left: .85rem;
+}
+
+.access-contacts { padding-top: 1.5rem; border-top: 1px solid #cedbd8; }
+.access-directory { grid-template-columns: repeat(3, 1fr); margin-top: 1rem; }
+.access-directory address { margin: 0; font-size: .95rem; }
+.access-directory a { display: inline-block; margin-top: .45rem; }
+
+@media (max-width: 48rem) {
+    .access-panels, .access-directory { grid-template-columns: 1fr; }
+    .access-panels { margin-block: 1rem 1.5rem; }
+    .access-banner img { height: 3rem; }
+}
